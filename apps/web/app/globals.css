@@ -1,65 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600&family=Work+Sans:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @layer base {
   :root {
-    /* Light theme */
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 191 97% 52%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 210 40% 93%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 93%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 93%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 86%;
-    --input: 214 32% 86%;
-    --ring: 191 97% 52%;
-    --radius: 0.5rem;
-    --chart-1: 191 97% 52%;
-    --chart-2: 262 83% 65%;
-    --chart-3: 160 84% 39%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 0 84% 60%;
+    color-scheme: light;
+    --background: 47 31% 93%;
+    --foreground: 163 36% 15%;
+    --card: 48 45% 98%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: 161 53% 24%;
+    --primary-foreground: 48 45% 98%;
+    --secondary: 59 16% 88%;
+    --secondary-foreground: var(--foreground);
+    --muted: var(--secondary);
+    --muted-foreground: 158 11% 36%;
+    --accent: 151 26% 87%;
+    --accent-foreground: var(--foreground);
+    --destructive: 6 64% 37%;
+    --destructive-foreground: var(--primary-foreground);
+    --border: 65 15% 80%;
+    --input: var(--border);
+    --ring: var(--primary);
+    --radius: 0.625rem;
+    --chart-1: var(--primary);
+    --chart-2: 32 80% 35%;
+    --chart-3: 139 40% 33%;
+    --chart-4: 40 74% 36%;
+    --chart-5: var(--destructive);
+    --instrument-ink: #eaf6ed;
+    --instrument-muted: #aac5b8;
+    --instrument: #133b31;
+    --instrument-line: #42665a;
+    --signal: #9ae2b9;
+    --signal-accent: #ffcd87;
+    --display-font: 'Outfit', 'Work Sans', system-ui, sans-serif;
   }
 
   .dark {
-    /* Dark theme — primary product experience */
-    --background: 222 47% 7%;       /* #080D17 canvas */
-    --foreground: 213 31% 93%;      /* #F1F5F9 */
-    --card: 220 44% 11%;            /* #101827 */
-    --card-foreground: 213 31% 93%;
-    --popover: 220 44% 11%;
-    --popover-foreground: 213 31% 93%;
-    --primary: 191 97% 52%;         /* #22D3EE cyan */
-    --primary-foreground: 222 47% 7%;
-    --secondary: 217 41% 16%;       /* #172235 elevated */
-    --secondary-foreground: 213 31% 93%;
-    --muted: 215 25% 27%;           /* #243247 border */
-    --muted-foreground: 215 16% 57%; /* #64748B */
-    --accent: 262 83% 65%;          /* #8B5CF6 purple */
-    --accent-foreground: 213 31% 93%;
-    --destructive: 0 84% 60%;       /* #EF4444 */
-    --destructive-foreground: 213 31% 93%;
-    --border: 215 25% 27%;
-    --input: 217 41% 16%;
-    --ring: 191 97% 52%;
-    --chart-1: 191 97% 52%;
-    --chart-2: 262 83% 65%;
-    --chart-3: 160 84% 39%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 0 84% 60%;
+    color-scheme: dark;
+    --background: 225 10% 8%;
+    --foreground: 220 12% 94%;
+    --card: 225 9% 12%;
+    --primary: 164 39% 73%;
+    --primary-foreground: 225 10% 10%;
+    --secondary: 225 8% 17%;
+    --muted-foreground: 220 9% 70%;
+    --accent: 220 10% 21%;
+    --destructive: 7 80% 72%;
+    --border: 220 8% 25%;
+    --instrument: #1c2027;
+    --instrument-ink: #f0f2f5;
+    --instrument-muted: #b1b9c6;
+    --instrument-line: #414854;
+    --signal: #9fd5c7;
+    --chart-2: 35 77% 71%;
+    --chart-3: 132 32% 65%;
+    --chart-4: 43 81% 73%;
   }
 }
 
@@ -67,9 +68,42 @@
   * { @apply border-border; }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "cv11", "ss01";
   }
+  h1, h2, h3, h4, h5, h6, .brand-type {
+    font-family: var(--display-font);
+    font-weight: 600;
+  }
+  main h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem) !important;
+    letter-spacing: -0.035em;
+    line-height: 1.14 !important;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+.signal-instrument {
+  background: var(--instrument);
+  color: var(--instrument-ink);
+}
+
+.instrument-eyebrow {
+  @apply font-mono text-[10px] font-medium uppercase tracking-[.16em];
+}
+
+.signal-mark {
+  color: var(--signal);
+  background: var(--instrument);
+}
+
+.signal-enter {
+  animation: signal-enter 220ms ease-out both;
+}
+
+@keyframes signal-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Scrollbar */
